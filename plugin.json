@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mindra-skill",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Experimental psychology-inspired appraisal and deterministic motivation signals for LLM task strategy.",
   "author": {
     "name": "Raws Tourix"

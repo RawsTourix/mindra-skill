@@ -1,8 +1,0 @@
-interface:
-  display_name: "MINDRA"
-  short_description: "Contextual appraisal and task strategy"
-  default_prompt: "Use $mindra to appraise this task and adapt strategy at meaningful checkpoints."
-policy:
-  allow_implicit_invocation: true
-  products:
-    - "CHAT"

@@ -11,7 +11,7 @@
     "defaultPrompt": "Use MINDRA to appraise this research task and choose an evidence-driven strategy."
   },
   "name": "mindra-skill",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Experimental psychology-inspired appraisal and deterministic motivation signals for LLM task strategy.",
   "author": {
     "name": "Raws Tourix"

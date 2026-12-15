@@ -1,6 +1,6 @@
 # Agent Skill integration
 
-Status: implemented package baseline v0.1.1. This documents the current skills-only plugin; it does not claim that every ChatGPT runtime can execute bundled scripts.
+Status: package baseline v0.1.2. This documents the skills-only plugin; it does not claim that every ChatGPT runtime can execute bundled scripts.
 
 ## Package layout
 
@@ -12,8 +12,6 @@ mindra-skill/
   skills/
     mindra/
       SKILL.md
-      agents/
-        openai.yaml
       references/
         appraisal.md
       scripts/
@@ -23,10 +21,15 @@ mindra-skill/
       assets/
         default-config.json
   docs/
-  tests/ (repository-level tests may be added here)
 ```
 
-The plugin root manifest follows Agent Plugins 1.0. The portable Skill is located exactly one directory below `skills/`, with a matching `name` in YAML frontmatter. `agents/openai.yaml` is optional metadata recommended by OpenAI's Skill Creator; it contains the display name, short description, default prompt and ChatGPT invocation policy. The compatibility manifest is retained for clients that use it.
+The plugin root manifest follows Agent Plugins 1.0. The portable Skill is located exactly one directory below `skills/`, with a matching `name` in YAML frontmatter. The plugin package name and the Skill name are separate identifiers; they do not have to match. The Skill directory name must match the Skill frontmatter name. The compatibility manifest is retained for clients that use it and must stay synchronized with the root manifest.
+
+## Product-specific Skill metadata
+
+OpenAI's `agents/openai.yaml` is optional product-specific metadata. Its documented fields include `interface` and `dependencies`; it is not required for a Skill to exist or be discovered. The previous MINDRA 0.1.1 file added undocumented `policy` and `products` fields. Because ChatGPT Remote works without this file and MINDRA's UI discovery is under investigation, 0.1.2 omits it rather than relying on unsupported fields. If reintroduced, validate it against the current OpenAI Skill Creator reference.
+
+The Skill Creator's `quick_validate.py` validates only `SKILL.md` frontmatter (including name and description); it does not validate `agents/openai.yaml`, plugin manifests, or runtime behavior.
 
 ## Authoring workflow
 
@@ -55,6 +58,6 @@ If the host exposes the Skill text but not its script files as executable resour
 
 ## Validation
 
-The Skill Creator's `quick_validate.py` checks frontmatter, name and description. Package validation must additionally parse both JSON manifests and `agents/openai.yaml`, verify all referenced files, run the original unit tests and exercise the CLI with a known fixture.
+Package validation must parse both JSON manifests, verify that the compatibility manifest is synchronized, verify all referenced files, run the original unit tests and exercise the CLI with a known fixture. If `agents/openai.yaml` is present, validate it against the current OpenAI-specific reference; the basic `quick_validate.py` does not do this.
 
-A passing package validator proves structural correctness only. It does not prove that the target ChatGPT runtime exposes the bundled scripts or executes them. That requires an explicit runtime test in ChatGPT.
+A passing package validator proves structural correctness only. It does not prove that the target ChatGPT runtime exposes the Skill or executes the bundled scripts. That requires an explicit runtime test in ChatGPT.
