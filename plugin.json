@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "email": "rawstourix.usa@icloud.com",
+    "name": "Raws Tourix"
+  },
+  "description": "Experimental psychology-inspired appraisal and deterministic motivation signals for LLM task strategy.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Scientific Research",
+        "defaultPrompt": "Use MINDRA to appraise this research task and choose an evidence-driven strategy.",
+        "developerName": "Raws Tourix",
+        "displayName": "MINDRA",
+        "longDescription": "An experimental skill for contextual appraisal, bounded stimulus computation and evidence-driven strategy updates. Uses deterministic Python when available; no external service or model training. Not a psychological assessment or a modification of model internals.",
+        "shortDescription": "Motivated task strategy"
+      }
+    }
+  },
+  "keywords": [
+    "agent-skills",
+    "intrinsic-motivation",
+    "appraisal",
+    "research"
+  ],
+  "name": "mindra-skill",
+  "repository": "https://github.com/RawsTourix/mindra-skill",
+  "version": "0.1.0"
+}

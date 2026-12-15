@@ -1,0 +1,1 @@
+{"config_version":"0.1.0","alpha":0.35,"confidence_min":0.6,"risk_threshold":0.7,"failure_threshold":0.7,"avoidance_threshold":0.5,"exploration_threshold":0.45,"achievement_threshold":0.5,"persistence_threshold":0.55,"utility_min":0.5,"max_extra_hypotheses":2}
